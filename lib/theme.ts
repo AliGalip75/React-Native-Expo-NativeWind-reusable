@@ -1,5 +1,6 @@
 import { DarkTheme, DefaultTheme, type Theme } from '@react-navigation/native';
 
+// This is a javascript copy of the global.css variables
 export const THEME = {
     light: {
         background: 'hsl(0 0% 100%)',
@@ -55,6 +56,7 @@ export const THEME = {
     },
 };
 
+// Only for navigation bar
 export const NAV_THEME: Record<'light' | 'dark', Theme> = {
     light: {
         ...DefaultTheme,

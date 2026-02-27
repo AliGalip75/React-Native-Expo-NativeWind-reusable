@@ -3,18 +3,31 @@ import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
+// Import our custom theme instead of the deleted Colors file
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { THEME } from '@/lib/theme';
 
 export default function TabLayout() {
+  // Get the current color scheme
   const colorScheme = useColorScheme();
+
+  // Determine current theme, default to 'light'
+  const currentTheme = THEME[colorScheme ?? 'light'];
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        // Use primary color for the active tab icon/text
+        tabBarActiveTintColor: currentTheme.primary,
+        // Use muted foreground for inactive tabs
+        tabBarInactiveTintColor: currentTheme.mutedForeground,
         headerShown: false,
         tabBarButton: HapticTab,
+        // Match tab bar background and border with our theme
+        tabBarStyle: {
+          backgroundColor: currentTheme.background,
+          borderTopColor: currentTheme.border,
+        }
       }}>
       <Tabs.Screen
         name="index"

@@ -8,6 +8,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        /* Map Tailwind classes to CSS variables to make tailwind understand the global.css variables */
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
@@ -43,14 +44,17 @@ module.exports = {
         },
       },
       borderRadius: {
+        /* Map border radius classes to CSS variables */
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
       borderWidth: {
+        /* 1px physical pixel line for mobile */
         hairline: hairlineWidth(),
       },
       keyframes: {
+        /* Animations for accordion component */
         'accordion-down': {
           from: { height: '0' },
           to: { height: 'var(--radix-accordion-content-height)' },
@@ -61,6 +65,7 @@ module.exports = {
         },
       },
       animation: {
+        /* Define animation triggers */
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
