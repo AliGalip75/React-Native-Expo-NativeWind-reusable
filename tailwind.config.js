@@ -38,6 +38,10 @@ module.exports = {
           DEFAULT: 'hsl(var(--popover))',
           foreground: 'hsl(var(--popover-foreground))',
         },
+        badge: {
+          DEFAULT: 'hsl(var(--badge))',
+          foreground: 'hsl(var(--badge-foreground))',
+        },
         card: {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
